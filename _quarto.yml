@@ -51,7 +51,7 @@ knitr:
     message: false
     warning: false
     eval: true
-    echo: false
+    echo: true
 	
   
 
