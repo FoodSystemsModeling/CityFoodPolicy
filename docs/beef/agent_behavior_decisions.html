@@ -95,6 +95,9 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -304,8 +307,15 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#how-base-agents-respond-to-requests-with-offers" id="toc-how-base-agents-respond-to-requests-with-offers" class="nav-link active" data-scroll-target="#how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">10.1</span> How base agents respond to requests with offers</a></li>
-  <li><a href="#scoring-incoming-requests-for-product-in-the-model" id="toc-scoring-incoming-requests-for-product-in-the-model" class="nav-link" data-scroll-target="#scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">10.2</span> Scoring incoming requests for product in the model</a></li>
+  <li><a href="#agent-buying-and-selling-behavior" id="toc-agent-buying-and-selling-behavior" class="nav-link active" data-scroll-target="#agent-buying-and-selling-behavior"><span class="header-section-number">10.1</span> Agent buying and selling behavior</a></li>
+  <li><a href="#how-base-agents-respond-to-requests-with-offers" id="toc-how-base-agents-respond-to-requests-with-offers" class="nav-link" data-scroll-target="#how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">10.2</span> How base agents respond to requests with offers</a>
+  <ul class="collapse">
+  <li><a href="#how-to-read-the-decision-tree" id="toc-how-to-read-the-decision-tree" class="nav-link" data-scroll-target="#how-to-read-the-decision-tree"><span class="header-section-number">10.2.1</span> How to read the decision tree:</a></li>
+  </ul></li>
+  <li><a href="#scoring-incoming-requests-for-product-in-the-model" id="toc-scoring-incoming-requests-for-product-in-the-model" class="nav-link" data-scroll-target="#scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">10.3</span> Scoring incoming requests for product in the model</a>
+  <ul class="collapse">
+  <li><a href="#how-to-read-the-decision-tree-1" id="toc-how-to-read-the-decision-tree-1" class="nav-link" data-scroll-target="#how-to-read-the-decision-tree-1"><span class="header-section-number">10.3.1</span> How to read the decision tree:</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -331,17 +341,108 @@ div.csl-indent {
 </header>
 
 
+<p>Agent behavior in the beef model follows the same pathways as the bean models in terms of buying and selling behavior. Differences between beef decision-making behavior and been decision-making between the base agents when buying and selling.</p>
 <p>To analyze interviews and focus group data, we used the following process:</p>
 <ol type="1">
 <li>Open Coding System: Transcripts were coded inductively, guided by the research questions (<span class="citation" data-cites="glaser_open_coding_2016">Barney G. Glaser (<a href="../references.html#ref-glaser_open_coding_2016" role="doc-biblioref">2016</a>)</span>, <span class="citation" data-cites="saldana_coding_manual_2025">Johnny Saldana (<a href="../references.html#ref-saldana_coding_manual_2025" role="doc-biblioref">2025</a>)</span>). The research team developed thematic memos for each producer group (beans, beef/dairy, leafy greens) through collaborative “theming” (<span class="citation" data-cites="saldana_coding_manual_2025">Johnny Saldana (<a href="../references.html#ref-saldana_coding_manual_2025" role="doc-biblioref">2025</a>)</span>), returning to original transcripts throughout to preserve participants’ language. This produced four thematic areas: (1) personal values, (2) relationships and reliability, (3) market conditions, and (4) logistics and infrastructure.</li>
 <li>Secondary Coding: Transcripts were recoded using MAXQDA to identify key internal and external drivers within each theme. A structured codebook, which defined core themes as well as internal and external influences, was developed based on thematic memos generated during the analysis.</li>
 <li>Mapping to COM-B Framework: Following prior applications of inductive coding to adapted COM-B frameworks (<span class="citation" data-cites="Ambrose-Oji_2022">Ambrose-Oji et al. (<a href="../references.html#ref-Ambrose-Oji_2022" role="doc-biblioref">2022</a>)</span>, <span class="citation" data-cites="Evans_common_sense_2025">Evans et al. (<a href="../references.html#ref-Evans_common_sense_2025" role="doc-biblioref">2025</a>)</span>, <span class="citation" data-cites="Farrell_vet_2023">Farrell et al. (<a href="../references.html#ref-Farrell_vet_2023" role="doc-biblioref">2023</a>)</span>, <span class="citation" data-cites="Mastenbroek_seed_demand_2025">Mastenbroek (<a href="../references.html#ref-Mastenbroek_seed_demand_2025" role="doc-biblioref">2025</a>)</span>), our study first inductively identified themes and internal/external factors, then deductively mapping those findings onto the adapted framework’s three domains to explore how potential NYC procurement policies might influence current behaviors.</li>
 </ol>
-<section id="how-base-agents-respond-to-requests-with-offers" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">10.1</span> How base agents respond to requests with offers</h2>
+<section id="agent-buying-and-selling-behavior" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="agent-buying-and-selling-behavior"><span class="header-section-number">10.1</span> Agent buying and selling behavior</h2>
+<p>Agents follow two paths that guide how they interact with one another. These two paths illustrate how agents create and respond to contracts with one another in the bean model. These interactions are available to all agents in the model and represent the basic interactions between agents. This does not represent all of the interactions that occur within the model.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    subgraph Row1["Creating a Contract"]
+    direction LR
+    A1[Invitation to Sell Items - Incoming requests]--&gt;A2[Score Requests Based on Seller attributes and capacity]--&gt;A3[Send offers]--&gt;A4[If chosen, will establish a contract as a seller]
+end 
+    subgraph Row2["Covering an Existing Obligation to Sell"]
+    direction LR
+    B1[Having a previously established -or outstanding- contract]--&gt;B2[Send outgoing requests for product to fulfill established contract]--&gt;B3[Receive Responses]--&gt;B4[Choose Vendor based on best price - Establishes a buyer contract]
+end
+
+Row1~~~Row2
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>The “Creating a Contract” pathway is from the perspective of an agent that has product to sell. An buyer invites the agent to sell their items through the “Incoming Requests” function. The seller than scores these requests based on what their own attributes and capacity. After scoring, the seller sends offers back to buyer agents based on the highest scoring results. If that seller is chosen by the buyer they responded to, they will establish a contract as a seller to that buyer.</p>
+<p>From the same perspective, the agent moves to the second line “Covering an Existing Obligation to Sell”. The agent knows that they have an obligation to sell to the buyer, and sends outgoing requests for product to fulfill this obligation. The agent than receives responses, and chooses the responses based on the best prices. This establishes a buyer contract.</p>
+<p>This basic function establishes contracts down the supply chain and stimulates the supply chain model.</p>
+<p>Please note that this basic pathway does not apply to bean producers or to agencies, which have their own functionality.</p>
 </section>
-<section id="scoring-incoming-requests-for-product-in-the-model" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">10.2</span> Scoring incoming requests for product in the model</h2>
+<section id="how-base-agents-respond-to-requests-with-offers" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">10.2</span> How base agents respond to requests with offers</h2>
+<p>This decision tree is based off of the question “How do base agents find vendors to work with in the model?”</p>
+<p>Base agents determine how to find sellers from the buyer perspective in the model by using the following decision tree:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB 
+A(How do I choose a vendor to work with?)--&gt;B{Have I worked with this vendor before?}--&gt;|Yes|C{Is this vendor within my distance range?}--&gt;|Yes|D{Can the vendor meet my needs - Operation Size}--&gt;|Yes|E{Has this vendor filled requests before?}--&gt;|Yes|F{Is this vendor an LRFS match?}--&gt;|Yes|L(Likely to choose vendor)
+B--&gt;|No|K(Likely not to choose vendor - lower score)--&gt;C
+C--&gt;|No|M(Likely not to choose vendor - lower score)--&gt;D
+D--&gt;|No|N(Likely not to choose vendor - lower score)--&gt;E
+E--&gt;|No|O(likely not to choose vendor - lower score)--&gt;F
+F--&gt;|No|P(Likely not to choose vendor - lower score)
+K--&gt;P
+M--&gt;P
+N--&gt;P
+O--&gt;P
+
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>As illustrated in the decision tree, the information that an agent uses to make their decisions is as follows: - Vendor history - Distance - Operation size - LRFS Match</p>
+<p>Agents score the different vendors that they have access too through iterating through these questions in the decision tree, assigning a valued score, and scaling those scores to find the most appealing vendor to ask for product.</p>
+<section id="how-to-read-the-decision-tree" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="how-to-read-the-decision-tree"><span class="header-section-number">10.2.1</span> How to read the decision tree:</h3>
+<p>The “Likely not to respond” boxes in the chart represent a negative deduction in score, reducing the overall score of a buyer in the agent’s decision making. The highest buyer’s score is the most likely buyer that the agent will respond to.</p>
+<p>The arrow connecting the “Likely not to respond” boxes represent the behavior that while that buyer is scored lower in the decision, it does not mean that other attributes of the buyer is not considered in the model.</p>
+</section>
+</section>
+<section id="scoring-incoming-requests-for-product-in-the-model" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">10.3</span> Scoring incoming requests for product in the model</h2>
+<p>This decision tree is based off of the question: “How do you score requests for products in the model?” This takes place from the seller perspective, responding to a buyer’s request for product in the system.</p>
+<p>Base agents determine how to respond to requests with offers based on a scoring system in which agents utilize various information that scales buyers to most appealing offers to least.</p>
+<p>To illustrate this method, we use decision trees:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+A(What buyer should I do business with?)--&gt;B{Do I have enough inventory to fulfill this contract/ Can I fulfill this contract at the requested price?} --&gt;|Yes|C{Will I make a profit?}--&gt;|Yes|D{Have I worked with this vendor before?}--&gt;|Yes|E{Is the margin positive?}--&gt;|Yes|F(Likely to respond)
+B--&gt;|No|K(Likely not to choose vendor - lower score)--&gt;C
+C--&gt;|No|H(Likely not to choose vendor - lower score) --&gt;D
+D--&gt;|No|I(Likely not to choose vendor- lower score)--&gt;E
+E--&gt;|No|G(Most likely won't be chosen - Lowest score)
+K--&gt;G
+H--&gt;G
+I--&gt;G
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>As illustrated in the decision tree, the information that an agent uses to make their decision is: - Inventory Size - Profitability - Vendor History - Margin</p>
+<section id="how-to-read-the-decision-tree-1" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="how-to-read-the-decision-tree-1"><span class="header-section-number">10.3.1</span> How to read the decision tree:</h3>
+<p>The “Likely not to respond” boxes in the chart represent a negative deduction in score, reducing the overall score of a buyer in the agent’s decision making. The highest buyer’s score is the most likely buyer that the agent will respond to.</p>
+<p>The arrow connecting the “Likely not to respond” boxes represent the behavior that while that buyer is scored lower in the decision, it does not mean that other attributes of the buyer is not considered in the model.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -364,6 +465,7 @@ Johnny Saldana. 2025. <em>The <span>Coding</span> <span>Manual</span> for <span>
 Mastenbroek, Astrid. 2025. <span>“Scaling Seed Demand Through Behavioral Insights: <span>Applying</span> the <span>COM</span>-<span>B</span> Model and Behavioral Change Wheel to the Maize Seed Sector in <span>Uganda</span>.”</span> <em>Agricultural Systems</em>, ahead of print. <a href="https://doi.org/10.1016/j.agsy.2025.104432">https://doi.org/10.1016/j.agsy.2025.104432</a>.
 </div>
 </div>
+</section>
 </section>
 
 </main> <!-- /main -->

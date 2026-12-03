@@ -17,18 +17,16 @@ if (!dir.exists("../data_raw") && dir.exists("data_inputs_code")) {
 ```
 
 ```{r}
-
+rm(list=ls())
 library(tidyverse)
-library(openxlsx)
 library(readxl)
 library(janitor)
 library(lubridate)
+library(httr2)
 
 ```
 
 [Final data: Pricing for beef along the supply chain .](https://github.com/FoodSystemsModeling/CityFoodPolicy/tree/main/beef/data_final/beef_price.xlsx)
-
-### PPI
 
 We use the [Producer Price Index by Commodity: Farm Products: Slaughter Cattle (WPU0131)](hhttps://fred.stlouisfed.org/series/WPU0131) to put all data in 2025 dollars. Data are not seasonally adjusted (seasonally adjusted data not available for our years of interest). Citation: U.S. Bureau of Labor Statistics, Producer Price Index by Commodity: Farm Products: Slaughter Cattle \[WPU0131\], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/WPU0131, August 17, 2026.
 
@@ -72,11 +70,14 @@ retail_wholesale_ppi <- ppi
 rm(ppi)
 ```
 
+### Auctions
+The seller (consignor) pays the consignment fee at Empire Livestock. The auction commission is deducted from the gross sale proceeds before the seller receives payment. For example, if a cull dairy cow sells for \$1,500 and the total selling fees are \$28, Buyer pays: \$1,500 (plus any applicable buyer-specific fees). Seller receives: \$1,472. Data from [Commission rates on regular sale days from Empire Livestock LLC](https://www.ams.usda.gov/sites/default/files/2026-11/Empire%20(Dryden)_Redacted.pdf).
+
 ### Differentiated
 
 We use data from [Cornell University, Farm Product Price Reports Farmers Markets & Grocery Stores in NY](https://farmersmarketresearch.cornell.edu/price-reports/). Data is reported monthly from 2024-2026. We use data from 2024 and 2025 from the Grocery Store report using 90/10 ground beef, price per pound.
 
-PDFs of all grocery store reports were downloaded and put into a spreadsheet using AI. 
+PDFs of all grocery store reports were downloaded and put into a spreadsheet using AI.
 
 Prices are reported in 2025 dollars using the producer PPI described above.
 
@@ -115,23 +116,22 @@ df <- df %>%
 
 # Join producer ppi
 df <- df %>% 
-  left_join(producer_ppi)
+  left_join(retail_wholesale_ppi)
   
 # Put in 2025 prices per kg (Price per kg = price per lb × 2.20462)
 df <- df %>% 
   mutate(
-    diff_organic_price_kg_2025dollars = diff_organic_price_lb*ppi_index_2025*2.20462,
+    diff_organic_price_kg_2025dollars = diff_organic_price_lb*retail_wholesale_ppi_index_2025*2.20462,
     diff_non_organic_price_kg_2025dollars = 
-      diff_non_organic_price_lb*ppi_index_2025*2.20462
+      diff_non_organic_price_lb*retail_wholesale_ppi_index_2025*2.20462
   ) %>% 
-  select(-ppi_index_2025)
-
-## convert to price per kg
+  select(-retail_wholesale_ppi_index_2025)
 
 # Rename 
 diff_beef_price <- df 
 
 ```
+
 #### Save
 
 ```{r}
@@ -150,19 +150,24 @@ writeLines(info, "../data_final/beef_diff_price.txt")
 write_csv(diff_beef_price, "../data_final/beef_diff_price.csv")
 
 ```
+
 ### Commodity
 
-#### Farmgate
+#### Live cattle price
+
+Data provided in this section is for the global market price and the price received by producers for live cattle.
 
 Data is from the USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News. Prices are reported as weighted average price per CWT.
 
 Data is for the Eastern Area, which includes the following 26 states: Alabama, Connecticut, Delaware, Florida, Georgia, Illinois, Indiana, Kentucky, Massachusetts, Maryland, Maine, Michigan, Mississippi, North Carolina, New Hampshire, New Jersey, New York, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee, Virginia, Vermont, Wisconsin and West Virginia.
 
-The price received by the producer is the weighted average dressed price, Boner (85% lean), 500 lbs and up.
+The price received by the dairy operation and the global market price is the weighted average live price for Boner (85% lean). We also report the weighted average dressed price, Boner (85% lean), 500 lbs and up in case that is needed.
 
-We first get an average and standard deviation for each year and then an average and standard deviation from 2018-2025. While we do have data through 2026, we only have data through 2025 of the rest of the supply chain.
+We first get an average and standard deviation for each year and then an average and standard deviation from data pooled from 2018-2025.
 
 We use the [Producer Price Index by Commodity: Farm Products: Slaughter Cattle (WPU0131)](hhttps://fred.stlouisfed.org/series/WPU0131) to put all data in 2025 dollars. Data are not seasonally adjusted (seasonally adjusted data not available for our years of interest). Citation: U.S. Bureau of Labor Statistics, Producer Price Index by Commodity: Farm Products: Slaughter Cattle \[WPU0131\], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/WPU0131, August 17, 2026.
+
+Convert price per CWT to price per kg: 1 cwt = 100 lb = 45.359237 kg.
 
 ```{r}
 
@@ -173,11 +178,17 @@ df <- read_csv("../data_raw/Datamart-Export_LM_CT168-Detail_20261019_112711.csv"
 # Keep data of interest
 df <- df %>% 
   filter(
-    classification=="Boner (85% lean)" &  
+    (classification=="Boner (85% lean)" &  
       selling_basis=="DRESSED" & 
       weight_range=="500 lbs and up" & 
-      region_name=="Eastern Area"
-  ) 
+      region_name=="Eastern Area")  |
+    (classification=="Boner (85% lean)" &  
+      selling_basis=="LIVE" & 
+      region_name=="Eastern Area") 
+    )
+
+# Keep all data for further analysis
+df_full <- df
 
 # Make date correct format, create year column, join PPI index, convert to 2025 dollars
 df <- df %>%
@@ -187,50 +198,443 @@ df <- df %>%
   ) %>%
   filter(year<2026) %>%
   left_join(producer_ppi, by = "year") %>%
-  mutate(real_price_2025dollars = weighted_avg_price * ppi_index_2025) %>%
+  mutate(real_price_CWT_2025dollars = weighted_avg_price * ppi_index_2025) %>%
   select(year, report_date, ppi_index_2025, everything())
+
+# Convert to price per kg
+df <- df %>% 
+  mutate(
+    real_price_kg_2025dollars = real_price_CWT_2025dollars/45.359237
+  )
 
 # Yearly Mean/SD
 sum_year <- df %>% 
-  group_by(year) %>% 
-  summarise(
-    farmgate_price_2025dollars_mean = mean(real_price_2025dollars, na.rm = TRUE), 
-    farmgate_price_2025dollars_sd = sd(real_price_2025dollars, na.rm = TRUE)
+  group_by(year, selling_basis) %>% 
+  summarise(across(
+    c(real_price_CWT_2025dollars:real_price_kg_2025dollars), 
+    list(
+      mean = ~mean(.x, na.rm = TRUE), 
+      sd = ~sd(.x, na.rm = TRUE)), 
+    .names = "{.col}_{.fn}"
+    )
   ) %>% 
   mutate(
     year = as.character(year)
-  )
+  ) %>% 
+  ungroup()
 
 # 10 year mean/sd
 sum <- df %>% 
-  summarise(
-    farmgate_price_2025dollars_mean = mean(real_price_2025dollars, na.rm = TRUE), 
-    farmgate_price_2025dollars_sd = sd(real_price_2025dollars, na.rm = TRUE)
+  group_by(selling_basis) %>%
+  summarise(across(
+    c(real_price_CWT_2025dollars:real_price_kg_2025dollars), 
+    list(
+      mean = ~mean(.x, na.rm = TRUE), 
+      sd = ~sd(.x, na.rm = TRUE)), 
+    .names = "{.col}_{.fn}"
+    )
   ) %>% 
   mutate(
     year = "2018-2025"
-  )
+  ) %>% 
+  ungroup()
 
 # Combine
-farmgate_price <- bind_rows(sum, sum_year) %>% 
+live_cattle_price <- bind_rows(sum, sum_year) %>% 
   select(year, everything())
 
-# Figure of monthly average weighted price per CWT (2025 dollars)
-ggplot(df, aes(x = report_date, 
-           y = real_price_2025dollars)) +
+
+# Save full data frame for future iterations of the model
+write_csv(live_cattle_price, "../data_final/commodity_live_cattle_price_full.csv")
+
+# Create info file
+info <- c(
+  "Description: Price received by the producer is the weighted average dressed price, Boner (85% lean), 500 lbs and up and weighted average live price. Prices are reported as weighted average price per CWT in the original data and converted to price per kg in the final data. Data are reported as an average and sd for each year and combined 2018-2025.",
+  "Source: Data is from the USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News. Prices are reported as weighted average price per CWT."
+)
+
+# Save info
+writeLines(info, "../data_final/live_cattle_price_full.txt")
+
+# Figure of monthly LIVE average weighted price per CWT (2025 dollars)
+ggplot(df %>% 
+         filter(selling_basis=="LIVE"), 
+       aes(x = report_date, 
+           y = real_price_CWT_2025dollars)) +
   geom_line() +
   labs(
     x = NULL,
-    y = "Weighted average price per CWT (2025 dollars)",
+    y = "Weighted average live price per CWT (2025 dollars)",
   ) + 
   scale_x_date(date_breaks = "4 months", date_labels = "%b %Y") +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 rm(df, sum, sum_year)
+
+# Keep data of interest for model and put in different format
+live_cattle_price <- live_cattle_price %>% 
+  filter(year == "2018-2025" & selling_basis=="LIVE") %>% 
+  select(real_price_kg_2025dollars_mean, real_price_kg_2025dollars_sd) %>% 
+  rename(
+    mean = real_price_kg_2025dollars_mean, 
+    sd = real_price_kg_2025dollars_sd) %>% 
+  mutate(variable = "live_cattle_price_conv") %>%
+  select(
+    variable, mean, sd) 
+
 ```
 
-#### Wholesale, retail
+#### Live vs. Dressed Weights
+
+We also use this data set to understand weights of live and dressed cattle. We calculate the dressing percentage = dressed weight / live weight for a conversion in the model. Include data on both the dressing percentage, dressed weight and live weight.
+
+This file is saved separately from the price data.
+
+```{r}
+
+# Select data of interest
+weight <- df_full %>%
+  mutate(
+    report_date = mdy(report_date),
+    year = year(report_date)
+  ) %>%
+  filter(year<2026) %>%
+  select(report_date, year, selling_basis, average_weight)
+  
+
+# Dressing percentage
+weight <- weight %>% 
+  pivot_wider(
+    names_from = selling_basis, 
+    values_from = average_weight
+  ) %>%
+  mutate(
+    dressing_percentage = DRESSED/LIVE
+  )
+
+# Drop 1 missing record
+weight <- weight %>% 
+  filter(!is.na(dressing_percentage))
+
+# Get mean and sd for time period from 2018-2025
+dressing_pct <- weight %>%
+  summarise(across(DRESSED:last_col(),
+                   list(mean = ~mean(.x, na.rm = TRUE),
+                        sd   = ~sd(.x, na.rm = TRUE)),
+                   .names = "{.fn}_{.col}"))
+
+# Save
+write_csv(dressing_pct, "../data_final/dressing_pct.csv")
+
+info <- c(
+  "Description: Dressing percentage is the dressed weight divided by the live weight. Data for dressed is Boner (85% lean), 500 lbs and up and data for live includes all weights. Data includes the average and standard deviation from 2018-2025",
+  "Source: USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News."
+  )
+
+# Save info
+writeLines(info, "../data_final/dressing_pct.txt")
+
+rm(dressing_pct, weight)
+```
+
+#### Ground beef global market price
+
+The global market price of ground beef is from the [USDA AMS Livestock, Poultry, and Grain Market News - National Daily Boxed Beef Cutout And Boxed Beef Cuts - Negotiated Sales - Afternoon, Report Slug 2453](https://mymarketnews.ams.usda.gov/viewReport/2453). We use national data from 2018-2025 and take the weighted average price from GB: GB - Steer/Heifer Source - 10 Pound Chub Basis- Coarse & Fine Grind. We average the price from 90% and 93% lean. We take this approach due to limited data availability in some of the reports. Data are converted to 2025 dollars, as described in live cattle price section. The original data is in price per CWT and converted to price per kg.
+
+We also wanted to use data from Blended GB - Steer/Heifer/Cow Source - 10 Pound Chub Basis- Coarse & Fine Grind, but there were only 5 records since 2018 with data on blended ground beef 90% or 93%.
+
+This is the price for ground beef the harvester/processor pays and the global price for ground beef.
+
+##### API - pull data
+
+```{r}
+
+# Your key is in My Market News > My Profile
+key <- Sys.getenv("MY_API_KEY")
+
+base_url  <- "https://mpr.datamart.ams.usda.gov/services/v1.1/reports/2453"
+start_all <- ymd("2018-01-01")
+end_all   <- ymd("2025-12-31")
+
+stopifnot("API key not found: check ~/.Renviron and restart R" = nchar(key) > 0)
+
+# ---- Helpers -----------------------------------------------------------------
+fmt <- function(d) format(d, "%m/%d/%Y")          # API wants mm/dd/yyyy
+
+one_value <- function(x) {                        # force each field to one value
+  if (is.null(x) || length(x) == 0) NA_character_
+  else if (is.list(x) || length(x) > 1) paste(unlist(x), collapse = "; ")
+  else as.character(x)
+}
+
+get_window <- function(start, end) {
+  request(base_url) %>%
+    req_auth_basic(key, "") %>%
+    req_url_query(q = paste0("report_date=", fmt(start), ":", fmt(end)),
+                  allSections = "true") %>%
+    req_retry(max_tries = 3) %>%
+    req_perform() %>%
+    resp_body_json(simplifyVector = FALSE) %>%
+    map_dfr(function(sec) {
+      if (length(sec$results) == 0) return(tibble())
+      sec$results %>%
+        map_dfr(~ as_tibble(map(.x, one_value))) %>%
+        mutate(report_section = sec$reportSection, .before = 1)
+    })
+}
+
+# Wrapper that reports failures instead of hiding them
+safe_get <- function(start, end) {
+  tryCatch(get_window(start, end),
+           error = function(e) {
+             message("FAILED ", start, " to ", end, ": ", conditionMessage(e))
+             tibble()
+           })
+}
+
+# ---- Monthly date windows ----------------------------------------------------
+windows <- tibble(start = seq(floor_date(start_all, "month"), end_all, by = "month")) %>%
+  mutate(end = ceiling_date(start, "month") - days(1))
+
+# ---- Pull everything ---------------------------------------------------------
+raw <- map2(windows$start, windows$end, safe_get) %>%
+  bind_rows() %>%
+  distinct()
+
+stopifnot("No rows returned: see the FAILED messages above" = nrow(raw) > 0)
+
+# ---- Split into one tidy table per section -----------------------------------
+type_cols <- function(df) {
+  df %>%
+    select(where(~ !all(is.na(.x)))) %>%          # drop columns empty in this section
+    mutate(across(-any_of(c("report_section", "report_date")),
+                  ~ if (all(grepl("^-?[0-9.,]*$", na.omit(.x)))) parse_number(.x) else .x))
+}
+
+sections <- raw %>%
+  mutate(report_date = mdy(report_date)) %>%
+  group_split(report_section) %>%
+  set_names(map_chr(., ~ .x$report_section[1])) %>%
+  map(type_cols)
+
+# Keep sections of interest 
+df <- sections$`Ground Beef`
+
+rm(windows, raw)
+```
+
+##### Final data of interest
+
+```{r}
+# Keep trim of interest
+df <- df %>% 
+  filter(str_detect(trim_description, "90%|93%"))
+
+# Drop if no trades
+df <- df %>% 
+  filter(!is.na(number_trades))
+
+
+# Make date correct format, create year column, join PPI index, convert to 2025 dollars
+df <- df %>%
+  mutate(
+    report_date =ymd(report_date),
+    year = year(report_date)
+  ) %>%
+  filter(year<2026) %>%
+  left_join(producer_ppi, by = "year")
+  
+# 2025 price
+df <- df %>% 
+  mutate(real_price_CWT_2025dollars = weighted_average * ppi_index_2025) %>%
+  select(year, report_date, real_price_CWT_2025dollars, weighted_average, ppi_index_2025)
+
+# Convert to price per kg
+df <- df %>% 
+  mutate(
+    real_price_kg_2025dollars = real_price_CWT_2025dollars/45.359237
+  )
+
+
+# Yearly Mean/SD
+sum_year <- df %>% 
+  group_by(year) %>% 
+  summarise(across(
+    c(real_price_CWT_2025dollars,real_price_kg_2025dollars), 
+    list(
+      mean = ~mean(.x, na.rm = TRUE), 
+      sd = ~sd(.x, na.rm = TRUE)), 
+    .names = "{.col}_{.fn}"
+    )
+  ) %>% 
+  mutate(
+    year = as.character(year)
+  ) %>% 
+  ungroup()
+
+# 10 year mean/sd
+sum <- df %>% 
+  summarise(across(
+    c(real_price_CWT_2025dollars:real_price_kg_2025dollars), 
+    list(
+      mean = ~mean(.x, na.rm = TRUE), 
+      sd = ~sd(.x, na.rm = TRUE)), 
+    .names = "{.col}_{.fn}"
+    )
+  ) %>% 
+  mutate(
+    year = "2018-2025"
+  ) %>% 
+  ungroup()
+
+# Combine
+ground_beef_price <- bind_rows(sum, sum_year) %>% 
+  select(year, everything())
+
+
+# Save full data frame for future iterations of the model
+write_csv(ground_beef_price, "../data_final/commodity_ground_beef_farmgate_price_full.csv")
+
+# Create info file
+info_groundbeef <- c(
+  "Description: Gobal market price for ground beef. Prices are reported as weighted average price per CWT in the original data and converted to price per kg in the final data. Data are reported as an average and sd for each year and combined 2017-2025 and reported in 2025 dollars.,
+  Source: Data is from USDA AMS Livestock, Poultry, and Grain Market News - National Daily Boxed Beef Cutout And Boxed Beef Cuts - Negotiated Sales - Afternoon, Report Slug 2453, https://mymarketnews.ams.usda.gov/viewReport/2453). We use national data and take the weighted average price from GB: GB - Steer/Heifer Source - 10 Pound Chub Basis- Coarse & Fine Grind. We average the price from 90% and 93% lean."
+)
+
+# Save info
+writeLines(info_groundbeef, "../data_final/commodity_ground_beef_price_full.txt")
+
+# Figure of monthly average weighted ground beef price per CWT (2025 dollars)
+ggplot(df, 
+       aes(x = report_date, 
+           y = real_price_CWT_2025dollars)) +
+  geom_line() +
+  labs(
+    x = NULL,
+    y = "Weighted average ground price per CWT (2025 dollars)",
+  ) + 
+  scale_x_date(date_breaks = "4 months", date_labels = "%b %Y") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+rm(df, sum, sum_year)
+
+# Keep data of interest for model and put in different format
+ground_beef_price <- ground_beef_price %>% 
+  filter(year == "2018-2025") %>% 
+  select(real_price_kg_2025dollars_mean, real_price_kg_2025dollars_sd) %>% 
+  rename(
+    mean = real_price_kg_2025dollars_mean, 
+    sd = real_price_kg_2025dollars_sd) %>% 
+  mutate(variable = "ground_beef_price_conv") %>%
+  select(
+    variable, mean, sd) 
+
+```
+
+#### Combine
+
+```{r}
+
+df <- bind_rows(live_cattle_price, ground_beef_price)
+
+```
+
+### Organic
+
+Organic prices are from [USDA AMS Livestock, Poultry, & Grain Market News, Hoskings Livestock Auction - Special, New York Dept of Ag Mrkt News, 3789](https://www.ams.usda.gov/mnreports/ams_3789.pdf).
+
+We take the average organic and conventional price across dairy cows Boner 80-85% and compute an average organic markup. We use all of the reports where we have both organic and conventional Boner 80-85% data. The following reports have our data of interest (2024 & 2025):
+
+- https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3789/2024-09-01/1158326/ams_3789_00003_01.pdf
+- https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3789/2024-09-25/1158463/ams_3789_00004.pdf
+- https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3789/2024-10-28/1167267/ams_3789_00005.pdf
+- https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3789/2024-12-23/1182609/ams_3789_00007.pdf
+- https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3789/2025-02-05/1194648/ams_3789_00008.pdf
+
+The average organic price was 6.8 percent higher than conventional.
+
+```{r}
+
+# Import csv created by Claude
+org <- read_csv("../data_raw/Dairy Cows Boner 80-85 Avg Price - Boner 80-85.csv") %>% 
+  clean_names()
+
+# Keep data of interest
+org <- org %>% 
+  select(report_date, dressing, avg_price_cwt)
+
+# Pivot wider
+org <- org %>%
+  pivot_wider(
+    names_from = dressing, 
+    values_from = avg_price_cwt
+  )
+
+# Define how much to inflate prices for organic
+org <- org %>% 
+  mutate(
+    org_markup = (`Average Organic`- Average)/ Average
+  )
+
+# Average markup
+org_markup <- org %>% 
+  summarise(
+    mean(org_markup)
+  ) %>% 
+  pull()
+
+# Define organic live and ground prices
+df <- df %>% 
+  add_row(
+    variable = "live_cattle_price_org", 
+    mean = df$mean[df$variable=="live_cattle_price_conv"]*(1+org_markup), 
+    sd = df$sd[df$variable=="live_cattle_price_conv"]*(1+org_markup
+  )) %>%
+  add_row(
+    variable = "ground_beef_price_org", 
+    mean = df$mean[df$variable=="ground_beef_price_conv"]*(1+org_markup), 
+    sd = df$sd[df$variable=="ground_beef_price_conv"]*(1+org_markup
+  ))
+
+```
+
+### Save
+
+```{r}
+
+# Add info
+info <- c( 
+  "=== live_cattle_price_conv ===", 
+  "Description: Global market price per kg and the mid & large scale price for live cattle is the weighted average LIVE price, Boner (85% lean). Price are an average from 2018-2025 and are reported in 2025 dollars", 
+  "Source: Data is from the USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News. We use the Producer Price Index by Commodity: Farm Products: Slaughter Cattle (WPU0131), hhttps://fred.stlouisfed.org/series/WPU0131 to put all data in 2025 dollars.", 
+  
+  "=== live_cattle_price_org ===", 
+  "Description: Organic global market price per kg and the mid & large scale price for live cattle is the weighted average LIVE price, Boner (85% lean). Price are an average from 2018-2025 and are reported in 2025 dollars", 
+  "Source: We took the data above and increased it by 6.8% based on data using Organic prices from USDA AMS Livestock, Poultry, & Grain Market News, Hoskings Livestock Auction - Special, New York Dept of Ag Mrkt News, 3789, https://www.ams.usda.gov/mnreports/ams_3789.pdf.", 
+  
+  "=== ground_beef_price_conv ===", 
+  "Gobal market price per kg for ground beef, reported as an average from 2018-2025 in 2025 dollars",
+  "Source: Data is from USDA AMS Livestock, Poultry, and Grain Market News - National Daily Boxed Beef Cutout And Boxed Beef Cuts - Negotiated Sales - Afternoon, Report Slug 2453, https://mymarketnews.ams.usda.gov/viewReport/2453). We use national data and take the weighted average price from GB: GB - Steer/Heifer Source - 10 Pound Chub Basis- Coarse & Fine Grind. We average the price from 90% and 93% lean.",
+  
+  "=== ground_beef_price_org ===", 
+  "Description: Organic gobal market price per kg for ground beef, reported as an average from 2018-2025 in 2025 dollars", 
+  "Source: We took the data above and increased it by 6.8% based on data using Organic prices from USDA AMS Livestock, Poultry, & Grain Market News, Hoskings Livestock Auction - Special, New York Dept of Ag Mrkt News, 3789, https://www.ams.usda.gov/mnreports/ams_3789.pdf." 
+  )
+
+
+# Save info
+writeLines(info, "../data_final/beef_commodity_price.txt")
+
+# Save
+write_csv(df, "../data_final/beef_commodity_price.csv")
+
+```
+
+### Additional data
+
+#### Wholesale, retail spreads
 
 We use [Meat Price Spreads data from the USDA Economic Research Service, Historical monthly price spread data for beef, pork, broilers](https://www.ers.usda.gov/data-products/meat-price-spreads).
 
@@ -243,6 +647,12 @@ For retail and wholesale prices, we use the [Producer Price Index by Commodity: 
 Citation: U.S. Bureau of Labor Statistics, Producer Price Index by Commodity: Processed Foods and Feeds: Meats \[WPU0221\], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/WPU0221, August 17, 2026.
 
 We compute an average yearly PPI and then use that to convert all dollars into 2025 dollars.
+
+Retail prices are found from the [USDA AMS Livestock, Poultry, & Grain Market News, Weekly Grocery Store Beef Feature Activity, August 14, 2026](https://www.ams.usda.gov/mnreports/ams_3228.pdf). We apply the prices differences of conventional to organic to both retail and wholesale. We use the price of ground beef, Ground Beef 80-89%, 1-2 Lbs from the Previous Week (PW).
+
+Conventional: 6.26 USDA Organic, fresh: 6.99
+
+We apply a 11.7% premium on all retail and wholesale organic prices.
 
 ```{r}
 
@@ -273,7 +683,6 @@ df <- df %>%
 df <- df %>% 
   left_join(retail_wholesale_ppi)
 
-rm(ppi)
 
 # Convert prices to 2025 dollars
 df <- df %>% 
@@ -374,99 +783,3 @@ ggplot(df %>%
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ```
-
-### Organic
-
-Using data from the [USDA AMS Livestock, Poultry, and Grain Market News, New York Dept of Ag Mrkt News, Feb 5, 2025](https://www.ams.usda.gov/mnreports/ams_3789.pdf), we estimate the increased cost of organic beef at the farmgate.
-
-Data are pulled from Slaughter Cattle, Dairy Cows, we use DAIRY COWS - Lean 85-90% (Per Cwt / Actual Wt) as it has the largest sample size. The average price per cwt/actual wt for conventional is 116.98 and for organic is 118.78. Organic is 1.5% higher than conventional. We apply a 1.8% premium on farmgate organic prices.
-
-Retail prices are found from the [USDA AMS Livestock, Poultry, & Grain Market News, Weekly Grocery Store Beef Feature Activity, August 14, 2026](https://www.ams.usda.gov/mnreports/ams_3228.pdf). We apply the prices differences of conventional to organic to both retail and wholesale. We use the price of ground beef, Ground Beef 80-89%, 1-2 Lbs from the Previous Week (PW).
-
-Conventional: 6.26 USDA Organic, fresh: 6.99
-
-We apply a 11.7% premium on all retail and wholesale organic prices.
-
-```{r}
-
-# Define how much to inflate prices for organic
-organic_farmgate <- (118.78-116.98)/116.98
-organic_retail_wholesale <- (6.99-6.26)/6.26
-
-# Define organic farmgate price
-farmgate_price <- farmgate_price %>% 
-  mutate(
-    organic_farmgate_price_2025dollars_mean = farmgate_price_2025dollars_mean + (farmgate_price_2025dollars_mean*organic_farmgate)
-  )
-
-# Define organic price wholesale retail
-wholesale_retail_price <- wholesale_retail_price %>% 
-  mutate(
-    organic_wholesale_beef_price_2025dollars_mean = 
-      wholesale_beef_price_2025dollars_mean + (wholesale_beef_price_2025dollars_mean*organic_retail_wholesale), 
-    organic_retail_beef_price_2025dollars_mean = 
-      retail_beef_price_2025dollars_mean + (retail_beef_price_2025dollars_mean*organic_retail_wholesale)
-)
-```
-
-### Milk-to-feed price ratio
-
-### Combine and save
-
-For the model, [we include one worksheet with differentiated prices, one with commodity beef prices at each level of the supply chain](https://github.com/FoodSystemsModeling/CityFoodPolicy/tree/main/beef/data_final/beef_price.xlsx). All prices are in 2024 dollars. They are reported as the average from 2018-2024 and in each year.
-
-Convert all prices into \$/kg. 1 kg = 2.20462 lb
-
-- Farmgate price is reported in price per CWT
-- Wholesale and retail price is reported in Cents per pound of retail equivalent
-- cents/kg=cents/lb×2.20462
-- \$/kg=100cents/lb×2.20462
-
-We also keep a table with all of the data to be used for validation.
-
-#### Commodity
-
-```{r}
-
-# Combine all commodity data
-beef_price <- farmgate_price %>% 
-  left_join(wholesale_retail_price)
-
-# Convert to price per kg
-# Farmgate: $/CWT → $/kg  (CWT = 100 lbs; $/lb = $/CWT / 100; $/kg = $/lb * 2.20462)
-# Wholesale/retail: cents/lb → $/kg  ($/lb = cents/lb / 100; $/kg = $/lb * 2.20462)
-
-beef_price <- beef_price %>%
-  mutate(
-    # Farmgate ($/CWT)
-    farmgate_price_kg_mean              = (farmgate_price_2025dollars_mean / 100) * 2.20462,
-    farmgate_price_kg_sd                = (farmgate_price_2025dollars_sd   / 100) * 2.20462,
-    organic_farmgate_price_kg_mean      = (organic_farmgate_price_2025dollars_mean / 100) * 2.20462,
-    # Wholesale (cents/lb)
-    wholesale_price_kg_mean             = (wholesale_beef_price_2025dollars_mean / 100) * 2.20462,
-    wholesale_price_kg_sd               = (wholesale_beef_price_2025dollars_sd   / 100) * 2.20462,
-    organic_wholesale_price_kg_mean     = (organic_wholesale_beef_price_2025dollars_mean / 100) * 2.20462,
-    # Retail (cents/lb)
-    retail_price_kg_mean                = (retail_beef_price_2025dollars_mean / 100) * 2.20462,
-    retail_price_kg_sd                  = (retail_beef_price_2025dollars_sd   / 100) * 2.20462,
-    organic_retail_price_kg_mean        = (organic_retail_beef_price_2025dollars_mean  / 100) * 2.20462
-  )
-
-info <- c(
-  "=== farmgate_price ===",
-  "Description: Price received by the producer is the weighted average dressed price, Boner (85% lean), 500 lbs and up. Prices are reported as weighted average price per CWT in the original data and converted to price per kg in the final data.",
-  "Source: USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News.",
-  "",
-  "=== wholesale_retail_price ===",
-  "Description: Choice beef wholesale and retail value (in 2025 dollars). Data are reported as a yearly average and as an average from 2018-2025. Original data are in cents per pound of retail equivalent, converted to price per kg.",
-  "Source: Meat Price Spreads data from the USDA Economic Research Service, Historical monthly price spread data for beef, pork, broilers."
-)
-
-# Save info
-writeLines(info, "../data_final/beef_commodity_price.txt")
-
-# Save
-write_csv(beef_price, "../data_final/beef_commodity_price.csv")
-
-```
-

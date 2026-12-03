@@ -84,3 +84,28 @@ The team, led by Frank Ge from the Dyson School of Applied Economics and Managem
 
 This bidding research is serving as a key input into the broader City Food Policy agent-based model. While the bidding paper is a stand-alone methodological contribution, its results are also being used to inform and validate how the model represents vendor pricing behavior and procurement responses under alternative policy scenarios. This is especially important because the success of values-based procurement depends not only on supply chain capacity, but also on how vendors strategically respond to changing bid structures and incentives. By grounding these behavioral assumptions in both theory and empirical NYC procurement data, the team is strengthening the model’s ability to simulate more realistic market responses to policy changes. In turn, this improves the project’s broader capacity to estimate whether different procurement strategies are likely to be feasible and achieve New York City’s values-based goals.
 
+## Basic behavioral scheduling of agents
+Agents follow two paths that guide how they interact with one another. These two paths illustrate how agents create and respond to contracts with one another in the bean model. 
+These interactions are available to all agents in the model and represent the basic interactions between agents. This does not represent all of the interactions that occur within the model. 
+
+```{mermaid}
+flowchart TD
+    subgraph Row1["Creating a Contract"]
+    direction LR
+    A1[Invitation to Sell Items - Incoming requests]-->A2[Score Requests Based on Seller attributes and capacity]-->A3[Send offers]-->A4[If chosen, will establish a contract as a seller]
+end 
+    subgraph Row2["Covering an Existing Obligation to Sell"]
+    direction LR
+    B1[Having a previously established -or outstanding- contract]-->B2[Send outgoing requests for product to fulfill established contract]-->B3[Receive Responses]-->B4[Choose Vendor based on best price - Establishes a buyer contract]
+end
+
+Row1~~~Row2
+```
+
+The "Creating a Contract" pathway is from the perspective of an agent that has product to sell. An buyer invites the agent to sell their items through the "Incoming Requests" function. The seller than scores these requests based on what their own attributes and capacity. After scoring, the seller sends offers back to buyer agents based on the highest scoring results. If that seller is chosen by the buyer they responded to, they will establish a contract as a seller to that buyer. 
+
+From the same perspective, the agent moves to the second line "Covering an Existing Obligation to Sell". The agent knows that they have an obligation to sell to the buyer, and sends outgoing requests for product to fulfill this obligation. The agent than receives responses, and chooses the responses based on the best prices. This establishes a buyer contract. 
+
+This basic function establishes contracts down the supply chain and stimulates the supply chain model. 
+
+Please note that this basic pathway does not apply to bean producers or to agencies, which have their own functionality. 

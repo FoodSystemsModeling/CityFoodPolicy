@@ -1,7 +1,12 @@
-=== farmgate_price ===
-Description: Price received by the producer is the weighted average dressed price, Boner (85% lean), 500 lbs and up. Prices are reported as weighted average price per CWT in the original data and converted to price per kg in the final data.
-Source: USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News.
-
-=== wholesale_retail_price ===
-Description: Choice beef wholesale and retail value (in 2025 dollars). Data are reported as a yearly average and as an average from 2018-2025. Original data are in cents per pound of retail equivalent, converted to price per kg.
-Source: Meat Price Spreads data from the USDA Economic Research Service, Historical monthly price spread data for beef, pork, broilers.
+=== live_cattle_price_conv ===
+Description: Global market price per kg and the mid & large scale price for live cattle is the weighted average LIVE price, Boner (85% lean). Price are an average from 2018-2025 and are reported in 2025 dollars
+Source: Data is from the USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News. We use the Producer Price Index by Commodity: Farm Products: Slaughter Cattle (WPU0131), hhttps://fred.stlouisfed.org/series/WPU0131 to put all data in 2025 dollars.
+=== live_cattle_price_org ===
+Description: Organic global market price per kg and the mid & large scale price for live cattle is the weighted average LIVE price, Boner (85% lean). Price are an average from 2018-2025 and are reported in 2025 dollars
+Source: We took the data above and increased it by 6.8% based on data using Organic prices from USDA AMS Livestock, Poultry, & Grain Market News, Hoskings Livestock Auction - Special, New York Dept of Ag Mrkt News, 3789, https://www.ams.usda.gov/mnreports/ams_3789.pdf.
+=== ground_beef_price_conv ===
+Gobal market price per kg for ground beef, reported as an average from 2018-2025 in 2025 dollars
+Source: Data is from USDA AMS Livestock, Poultry, and Grain Market News - National Daily Boxed Beef Cutout And Boxed Beef Cuts - Negotiated Sales - Afternoon, Report Slug 2453, https://mymarketnews.ams.usda.gov/viewReport/2453). We use national data and take the weighted average price from GB: GB - Steer/Heifer Source - 10 Pound Chub Basis- Coarse & Fine Grind. We average the price from 90% and 93% lean.
+=== ground_beef_price_org ===
+Description: Organic gobal market price per kg for ground beef, reported as an average from 2018-2025 in 2025 dollars
+Source: We took the data above and increased it by 6.8% based on data using Organic prices from USDA AMS Livestock, Poultry, & Grain Market News, Hoskings Livestock Auction - Special, New York Dept of Ag Mrkt News, 3789, https://www.ams.usda.gov/mnreports/ams_3789.pdf.

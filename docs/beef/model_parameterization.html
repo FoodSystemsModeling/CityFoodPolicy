@@ -320,8 +320,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#supply-chain" id="toc-supply-chain" class="nav-link active" data-scroll-target="#supply-chain"><span class="header-section-number">9.1</span> Supply Chain</a></li>
-  <li><a href="#estimated-margins" id="toc-estimated-margins" class="nav-link" data-scroll-target="#estimated-margins"><span class="header-section-number">9.2</span> Estimated margins</a></li>
+  <li><a href="#supply-chain" id="toc-supply-chain" class="nav-link active" data-scroll-target="#supply-chain"><span class="header-section-number">9.1</span> Supply chain</a></li>
+  <li><a href="#parameter-assignment" id="toc-parameter-assignment" class="nav-link" data-scroll-target="#parameter-assignment"><span class="header-section-number">9.2</span> Parameter assignment</a></li>
+  <li><a href="#estimated-margins" id="toc-estimated-margins" class="nav-link" data-scroll-target="#estimated-margins"><span class="header-section-number">9.3</span> Estimated margins</a></li>
   </ul>
 </nav>
     </div>
@@ -354,12 +355,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="supply-chain" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="supply-chain"><span class="header-section-number">9.1</span> Supply Chain</h2>
+<h2 data-number="9.1" class="anchored" data-anchor-id="supply-chain"><span class="header-section-number">9.1</span> Supply chain</h2>
 <p>Complete model data and documentation can be found in the GitHub repository for the project.(Link to be added)</p>
 <p><img src="../images/beef-supply-chain_v6.png" class="img-fluid"></p>
 </section>
-<section id="estimated-margins" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="estimated-margins"><span class="header-section-number">9.2</span> Estimated margins</h2>
+<section id="parameter-assignment" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="parameter-assignment"><span class="header-section-number">9.2</span> Parameter assignment</h2>
+<p>Farms are placed by county, with county attributes constraining the numbers of dairy farms placed, the number of those farms that are organic, and the number of cattle within those farms combined. A probability of herd size from 1 to 2500 animals was calculated and used to inform the selection of herd sizes when dairies were created, with some exceeding 2500. Dairies are placed near the centroids of their assigned counties, jittered or shifted by up to 0.1 degree in each direction.</p>
+<p><a href="https://github.com/FoodSystemsModeling/CityFoodPolicy/blob/main/beef/model_data">Final data: Parameter assignment</a>.</p>
+</section>
+<section id="estimated-margins" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="estimated-margins"><span class="header-section-number">9.3</span> Estimated margins</h2>
 <p><a href="https://github.com/FoodSystemsModeling/CityFoodPolicy/blob/main/beef/data_final/beef_margins.xlsx">Final data: Estimated margins by location along the dry bean supply chain.</a></p>
 <p>We use <a href="https://www.ers.usda.gov/data-products/meat-price-spreads">Meat Price Spreads data from the USDA Economic Research Service, Historical monthly price spread data for beef, pork, broilers</a>. We calculate average margins from 2022-2024 (following our price calculations).</p>
 <p>Retail margin = (Choice beef retail value - Choice beef wholesale value) / Choice beef retail value</p>

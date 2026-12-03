@@ -1,0 +1,2 @@
+Description: Dressing percentage is the dressed weight divided by the live weight. Data for dressed is Boner (85% lean), 500 lbs and up and data for live includes all weights. Data includes the average and standard deviation from 2018-2025
+Source: USDA Agricultural Marketing Service (AMS), Livestock Marketing LM_CT168, National Weekly Direct Cow and Bull Report - Negotiated Price. Data were provided by USDA Field Chief at AMS Livestock Poultry and Grain Market News.

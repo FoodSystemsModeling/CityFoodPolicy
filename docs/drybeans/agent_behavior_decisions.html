@@ -95,6 +95,9 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -304,8 +307,15 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#how-base-agents-respond-to-requests-with-offers" id="toc-how-base-agents-respond-to-requests-with-offers" class="nav-link active" data-scroll-target="#how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">4.1</span> How base agents respond to requests with offers</a></li>
-  <li><a href="#scoring-incoming-requests-for-product-in-the-model" id="toc-scoring-incoming-requests-for-product-in-the-model" class="nav-link" data-scroll-target="#scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">4.2</span> Scoring incoming requests for product in the model</a></li>
+  <li><a href="#how-base-agents-respond-to-requests-with-offers" id="toc-how-base-agents-respond-to-requests-with-offers" class="nav-link active" data-scroll-target="#how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">4.1</span> How base agents respond to requests with offers</a>
+  <ul class="collapse">
+  <li><a href="#how-to-read-the-decision-tree" id="toc-how-to-read-the-decision-tree" class="nav-link" data-scroll-target="#how-to-read-the-decision-tree"><span class="header-section-number">4.1.1</span> How to read the decision tree</a></li>
+  </ul></li>
+  <li><a href="#how-base-agent-vendors-respond-to-requests-with-offers" id="toc-how-base-agent-vendors-respond-to-requests-with-offers" class="nav-link" data-scroll-target="#how-base-agent-vendors-respond-to-requests-with-offers"><span class="header-section-number">4.2</span> How base agent vendors respond to requests with offers</a>
+  <ul class="collapse">
+  <li><a href="#how-to-read-the-decision-trees" id="toc-how-to-read-the-decision-trees" class="nav-link" data-scroll-target="#how-to-read-the-decision-trees"><span class="header-section-number">4.2.1</span> How to read the decision trees</a></li>
+  </ul></li>
+  <li><a href="#scoring-incoming-requests-for-product-in-the-model" id="toc-scoring-incoming-requests-for-product-in-the-model" class="nav-link" data-scroll-target="#scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">4.3</span> Scoring incoming requests for product in the model</a></li>
   </ul>
 </nav>
     </div>
@@ -339,9 +349,68 @@ div.csl-indent {
 </ol>
 <section id="how-base-agents-respond-to-requests-with-offers" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="how-base-agents-respond-to-requests-with-offers"><span class="header-section-number">4.1</span> How base agents respond to requests with offers</h2>
+<p>Base agents determine how to respond to requests with offers based on a scoring system in which agents utilize various information that scales buyers to most appealing offers to least.</p>
+<p>To illustrate this method, we use decision trees:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB 
+A(Which buyer should I do business with?)--&gt;B{Is the margin positive?}--&gt;|Yes|C{Will I make a profit?}--&gt;|Yes|D{Can the vendor meet my needs - Operation Size}--&gt;|Yes|E{HHave I worked with this vendor before??}--&gt;|Yes|F(Likely to choose vendor)
+B--&gt;|No|K(Likely not to choose vendor - lower score)--&gt;C
+C--&gt;|No|H(Likely not to choose vendor - lower score)--&gt;D
+D--&gt;|No|I(Likely not to choose vendor - lower score)--&gt;E
+E--&gt;|No|G(Most likely won't be choosen - Lowest score)
+K--&gt;G
+H--&gt;G
+I--&gt;G
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>As illustrated in the decision tree, the information that an agent uses to make their decisions is: - Inventory Size - Margin - Profitability - Vendor History</p>
+<section id="how-to-read-the-decision-tree" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="how-to-read-the-decision-tree"><span class="header-section-number">4.1.1</span> How to read the decision tree</h3>
+<p>The “Likely not to respond” boxes in the chart represent a negative deduction in score, reducing the overall score of a buyer in the agent’s decision making. The highest buyer’s score is the most likely buyer that the agent will respond to.</p>
+<p>The arrow connecting the “Likely not to respond” boxes represent the behavior that while that buyer is scored lower in the decision, it does not mean that other attributes of the buyer is not considered in the model.</p>
 </section>
-<section id="scoring-incoming-requests-for-product-in-the-model" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">4.2</span> Scoring incoming requests for product in the model</h2>
+</section>
+<section id="how-base-agent-vendors-respond-to-requests-with-offers" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="how-base-agent-vendors-respond-to-requests-with-offers"><span class="header-section-number">4.2</span> How base agent vendors respond to requests with offers</h2>
+<p>Base agents determine how to respond to requests with offers based on a scoring system in which agents utilize various information that scales buyers to most appealing offers to least.</p>
+<p>To illustrate this method, we use decision trees:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB 
+A(Which vendor do I work with?)--&gt;B{Have I worked with this vendor before?}--&gt;|Yes|C{Is this vendor within my distance range?}--&gt;|Yes|D{Can the vendor meet my needs - Operation Size}--&gt;|Yes|E{Has this vendor filled requests before?}--&gt;|Yes|F(Likely to choose vendor)
+B--&gt;|No|K(Likely not to choose vendor - lower score)--&gt;C
+C--&gt;|No|H(Likely not to choose vendor - lower score)--&gt;D
+D--&gt;|No|I(Likely not to choose vendor - lower score)--&gt;E
+E--&gt;|No|G(Most likely won't be chosen - Lowest score)
+K--&gt;G
+H--&gt;G
+I--&gt;G
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>As illustrated in the decision tree, the information that an agent uses to make their decisions is: - Vendor History - Distance - Operation Size - History</p>
+<section id="how-to-read-the-decision-trees" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="how-to-read-the-decision-trees"><span class="header-section-number">4.2.1</span> How to read the decision trees</h3>
+<p>The “Likely not to respond” boxes in the chart represent a negative deduction in score, reducing the overall score of a buyer in the agent’s decision making. The highest buyer’s score is the most likely buyer that the agent will respond to.</p>
+<p>The arrow connecting the “Likely not to respond” boxes represent the behavior that while that buyer is scored lower in the decision, it does not mean that other attributes of the buyer is not considered in the model.</p>
+</section>
+</section>
+<section id="scoring-incoming-requests-for-product-in-the-model" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="scoring-incoming-requests-for-product-in-the-model"><span class="header-section-number">4.3</span> Scoring incoming requests for product in the model</h2>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

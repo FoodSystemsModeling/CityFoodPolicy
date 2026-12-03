@@ -14,11 +14,17 @@ library(janitor)
 
 # Model parameterization
 
-## Supply Chain
+## Supply chain
 
 Complete model data and documentation can be found in the GitHub repository for the project.(Link to be added)
 
 ![](../images/beef-supply-chain_v6.png)
+
+## Parameter assignment
+
+Farms are placed by county, with county attributes constraining the numbers of dairy farms placed, the number of those farms that are organic, and the number of cattle within those farms combined. A probability of herd size from 1 to 2500 animals was calculated and used to inform the selection of herd sizes when dairies were created, with some exceeding 2500. Dairies are placed near the centroids of their assigned counties, jittered or shifted by up to 0.1 degree in each direction.
+
+[Final data: Parameter assignment](https://github.com/FoodSystemsModeling/CityFoodPolicy/blob/main/beef/model_data).
 
 ## Estimated margins
 

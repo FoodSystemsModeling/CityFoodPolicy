@@ -5,6 +5,7 @@ bibliography: ../references.bib
 ---
 
 # Agent behavior and decision making
+Agent behavior in the beef model follows the same pathways as the bean models in terms of buying and selling behavior. Differences between beef decision-making behavior and been decision-making between the base agents when buying and selling. 
 
 To analyze interviews and focus group data, we used the following process:
 
@@ -12,7 +13,94 @@ To analyze interviews and focus group data, we used the following process:
 2.  Secondary Coding: Transcripts were recoded using MAXQDA to identify key internal and external drivers within each theme. A structured codebook, which defined core themes as well as internal and external influences, was developed based on thematic memos generated during the analysis.
 3.  Mapping to COM-B Framework: Following prior applications of inductive coding to adapted COM-B frameworks (@Ambrose-Oji_2022, @Evans_common_sense_2025, @Farrell_vet_2023, @Mastenbroek_seed_demand_2025), our study first inductively identified themes and internal/external factors, then deductively mapping those findings onto the adapted framework's three domains to explore how potential NYC procurement policies might influence current behaviors.
 
+## Agent buying and selling behavior
+
+Agents follow two paths that guide how they interact with one another. These two paths illustrate how agents create and respond to contracts with one another in the bean model. 
+These interactions are available to all agents in the model and represent the basic interactions between agents. This does not represent all of the interactions that occur within the model. 
+
+```{mermaid}
+flowchart TD
+    subgraph Row1["Creating a Contract"]
+    direction LR
+    A1[Invitation to Sell Items - Incoming requests]-->A2[Score Requests Based on Seller attributes and capacity]-->A3[Send offers]-->A4[If chosen, will establish a contract as a seller]
+end 
+    subgraph Row2["Covering an Existing Obligation to Sell"]
+    direction LR
+    B1[Having a previously established -or outstanding- contract]-->B2[Send outgoing requests for product to fulfill established contract]-->B3[Receive Responses]-->B4[Choose Vendor based on best price - Establishes a buyer contract]
+end
+
+Row1~~~Row2
+```
+
+The "Creating a Contract" pathway is from the perspective of an agent that has product to sell. An buyer invites the agent to sell their items through the "Incoming Requests" function. The seller than scores these requests based on what their own attributes and capacity. After scoring, the seller sends offers back to buyer agents based on the highest scoring results. If that seller is chosen by the buyer they responded to, they will establish a contract as a seller to that buyer. 
+
+From the same perspective, the agent moves to the second line "Covering an Existing Obligation to Sell". The agent knows that they have an obligation to sell to the buyer, and sends outgoing requests for product to fulfill this obligation. The agent than receives responses, and chooses the responses based on the best prices. This establishes a buyer contract. 
+
+This basic function establishes contracts down the supply chain and stimulates the supply chain model. 
+
+Please note that this basic pathway does not apply to bean producers or to agencies, which have their own functionality. 
 
 ## How base agents respond to requests with offers
 
+This decision tree is based off of the question "How do base agents find vendors to work with in the model?"
+
+
+Base agents determine how to find sellers from the buyer perspective in the model by using the following decision tree: 
+
+```{mermaid}
+flowchart TB 
+A(How do I choose a vendor to work with?)-->B{Have I worked with this vendor before?}-->|Yes|C{Is this vendor within my distance range?}-->|Yes|D{Can the vendor meet my needs - Operation Size}-->|Yes|E{Has this vendor filled requests before?}-->|Yes|F{Is this vendor an LRFS match?}-->|Yes|L(Likely to choose vendor)
+B-->|No|K(Likely not to choose vendor - lower score)-->C
+C-->|No|M(Likely not to choose vendor - lower score)-->D
+D-->|No|N(Likely not to choose vendor - lower score)-->E
+E-->|No|O(likely not to choose vendor - lower score)-->F
+F-->|No|P(Likely not to choose vendor - lower score)
+K-->P
+M-->P
+N-->P
+O-->P
+
+```
+
+As illustrated in the decision tree, the information that an agent uses to make their decisions is as follows: 
+- Vendor history 
+- Distance 
+- Operation size 
+- LRFS Match 
+
+Agents score the different vendors that they have access too through iterating through these questions in the decision tree, assigning a valued score, and scaling those scores to find the most appealing vendor to ask for product. 
+
+### How to read the decision tree: 
+The "Likely not to respond" boxes in the chart represent a negative deduction in score, reducing the overall score of a buyer in the agent's decision making. The highest buyer's score is the most likely buyer that the agent will respond to. 
+
+The arrow connecting the "Likely not to respond" boxes represent the behavior that while that buyer is scored lower in the decision, it does not mean that other attributes of the buyer is not considered in the model. 
+
 ## Scoring incoming requests for product in the model
+This decision tree is based off of the question: "How do you score requests for products in the model?"
+This takes place from the seller perspective, responding to a buyer's request for product in the system. 
+
+Base agents determine how to respond to requests with offers based on a scoring system in which agents utilize various information that scales buyers to most appealing offers to least. 
+
+To illustrate this method, we use decision trees: 
+```{mermaid}
+flowchart TD
+A(What buyer should I do business with?)-->B{Do I have enough inventory to fulfill this contract/ Can I fulfill this contract at the requested price?} -->|Yes|C{Will I make a profit?}-->|Yes|D{Have I worked with this vendor before?}-->|Yes|E{Is the margin positive?}-->|Yes|F(Likely to respond)
+B-->|No|K(Likely not to choose vendor - lower score)-->C
+C-->|No|H(Likely not to choose vendor - lower score) -->D
+D-->|No|I(Likely not to choose vendor- lower score)-->E
+E-->|No|G(Most likely won't be chosen - Lowest score)
+K-->G
+H-->G
+I-->G
+```
+
+As illustrated in the decision tree, the information that an agent uses to make their decision is: 
+- Inventory Size
+- Profitability
+- Vendor History
+- Margin 
+
+### How to read the decision tree: 
+The "Likely not to respond" boxes in the chart represent a negative deduction in score, reducing the overall score of a buyer in the agent's decision making. The highest buyer's score is the most likely buyer that the agent will respond to. 
+
+The arrow connecting the "Likely not to respond" boxes represent the behavior that while that buyer is scored lower in the decision, it does not mean that other attributes of the buyer is not considered in the model. 

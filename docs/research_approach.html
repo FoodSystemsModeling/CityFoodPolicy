@@ -130,6 +130,9 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -348,6 +351,7 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#model-validation" id="toc-model-validation" class="nav-link" data-scroll-target="#model-validation">Model validation</a></li>
   </ul></li>
+  <li><a href="#basic-behavioral-scheduling-of-agents" id="toc-basic-behavioral-scheduling-of-agents" class="nav-link" data-scroll-target="#basic-behavioral-scheduling-of-agents">Basic behavioral scheduling of agents</a></li>
   </ul>
 </nav>
     </div>
@@ -420,23 +424,23 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
 </figcaption>
 <div aria-describedby="tbl-crosswalk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ihhzqkatbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ihhzqkatbs table {
+<div id="squubasjpz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#squubasjpz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ihhzqkatbs thead, #ihhzqkatbs tbody, #ihhzqkatbs tfoot, #ihhzqkatbs tr, #ihhzqkatbs td, #ihhzqkatbs th {
+#squubasjpz thead, #squubasjpz tbody, #squubasjpz tfoot, #squubasjpz tr, #squubasjpz td, #squubasjpz th {
   border-style: none;
 }
 
-#ihhzqkatbs p {
+#squubasjpz p {
   margin: 0;
   padding: 0;
 }
 
-#ihhzqkatbs .gt_table {
+#squubasjpz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -462,12 +466,12 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-left-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_caption {
+#squubasjpz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ihhzqkatbs .gt_title {
+#squubasjpz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -479,7 +483,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-bottom-width: 0;
 }
 
-#ihhzqkatbs .gt_subtitle {
+#squubasjpz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -491,7 +495,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-top-width: 0;
 }
 
-#ihhzqkatbs .gt_heading {
+#squubasjpz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -503,13 +507,13 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-right-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_bottom_border {
+#squubasjpz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_col_headings {
+#squubasjpz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -524,7 +528,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-right-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_col_heading {
+#squubasjpz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -544,7 +548,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   overflow-x: hidden;
 }
 
-#ihhzqkatbs .gt_column_spanner_outer {
+#squubasjpz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -556,15 +560,15 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   padding-right: 4px;
 }
 
-#ihhzqkatbs .gt_column_spanner_outer:first-child {
+#squubasjpz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ihhzqkatbs .gt_column_spanner_outer:last-child {
+#squubasjpz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ihhzqkatbs .gt_column_spanner {
+#squubasjpz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -576,11 +580,11 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   width: 100%;
 }
 
-#ihhzqkatbs .gt_spanner_row {
+#squubasjpz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ihhzqkatbs .gt_group_heading {
+#squubasjpz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -606,7 +610,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   text-align: left;
 }
 
-#ihhzqkatbs .gt_empty_group_heading {
+#squubasjpz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -621,15 +625,15 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   vertical-align: middle;
 }
 
-#ihhzqkatbs .gt_from_md > :first-child {
+#squubasjpz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ihhzqkatbs .gt_from_md > :last-child {
+#squubasjpz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ihhzqkatbs .gt_row {
+#squubasjpz .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -648,7 +652,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   overflow-x: hidden;
 }
 
-#ihhzqkatbs .gt_stub {
+#squubasjpz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -661,7 +665,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   padding-right: 5px;
 }
 
-#ihhzqkatbs .gt_stub_row_group {
+#squubasjpz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -675,15 +679,15 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   vertical-align: top;
 }
 
-#ihhzqkatbs .gt_row_group_first td {
+#squubasjpz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ihhzqkatbs .gt_row_group_first th {
+#squubasjpz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ihhzqkatbs .gt_summary_row {
+#squubasjpz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -693,16 +697,16 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   padding-right: 5px;
 }
 
-#ihhzqkatbs .gt_first_summary_row {
+#squubasjpz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_first_summary_row.thick {
+#squubasjpz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ihhzqkatbs .gt_last_summary_row {
+#squubasjpz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -712,7 +716,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-bottom-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_grand_summary_row {
+#squubasjpz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -722,7 +726,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   padding-right: 5px;
 }
 
-#ihhzqkatbs .gt_first_grand_summary_row {
+#squubasjpz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -732,7 +736,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-top-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_last_grand_summary_row_top {
+#squubasjpz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -742,11 +746,11 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-bottom-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_striped {
+#squubasjpz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ihhzqkatbs .gt_table_body {
+#squubasjpz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -755,7 +759,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-bottom-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_footnotes {
+#squubasjpz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -769,7 +773,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-right-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_footnote {
+#squubasjpz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -778,7 +782,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   padding-right: 5px;
 }
 
-#ihhzqkatbs .gt_sourcenotes {
+#squubasjpz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -792,7 +796,7 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   border-right-color: #D3D3D3;
 }
 
-#ihhzqkatbs .gt_sourcenote {
+#squubasjpz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -800,72 +804,72 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
   padding-right: 5px;
 }
 
-#ihhzqkatbs .gt_left {
+#squubasjpz .gt_left {
   text-align: left;
 }
 
-#ihhzqkatbs .gt_center {
+#squubasjpz .gt_center {
   text-align: center;
 }
 
-#ihhzqkatbs .gt_right {
+#squubasjpz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ihhzqkatbs .gt_font_normal {
+#squubasjpz .gt_font_normal {
   font-weight: normal;
 }
 
-#ihhzqkatbs .gt_font_bold {
+#squubasjpz .gt_font_bold {
   font-weight: bold;
 }
 
-#ihhzqkatbs .gt_font_italic {
+#squubasjpz .gt_font_italic {
   font-style: italic;
 }
 
-#ihhzqkatbs .gt_super {
+#squubasjpz .gt_super {
   font-size: 65%;
 }
 
-#ihhzqkatbs .gt_footnote_marks {
+#squubasjpz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ihhzqkatbs .gt_asterisk {
+#squubasjpz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ihhzqkatbs .gt_indent_1 {
+#squubasjpz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ihhzqkatbs .gt_indent_2 {
+#squubasjpz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ihhzqkatbs .gt_indent_3 {
+#squubasjpz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ihhzqkatbs .gt_indent_4 {
+#squubasjpz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ihhzqkatbs .gt_indent_5 {
+#squubasjpz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ihhzqkatbs .katex-display {
+#squubasjpz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ihhzqkatbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#squubasjpz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1006,6 +1010,38 @@ Table&nbsp;1: Cross-walk of manuscript themes and Bean Model results
 <h4 class="anchored" data-anchor-id="bidding">Bidding</h4>
 <p>The team, led by Frank Ge from the Dyson School of Applied Economics and Management at Cornell University, advanced a stream of research focused on how vendors may respond to values-based public food procurement bids when cities incorporate attributes such as local sourcing or M/WBE participation into food solicitations. Using a novel game-theoretic (Nash equilibrium) bidding framework, the team is analyzing how vendors adjust bid prices under different procurement environments, with particular attention to how product attributes, vendor competition, and policy design influence bidding behavior. The current paper uses lettuce as a focal example and is calibrated using New York City and New York State procurement data, allowing the team to examine how specific procurement rules, such as NYC’s ability to consider qualifying bids priced up to 10% above the low bid, may shape both bid prices and vendor participation. Early findings suggest that integrating values into bid requests can meaningfully alter prices: for example, local products may carry price premiums that approach the 10% threshold at which NYC can legally consider them, while M/WBE set asides can increase bid prices if they reduce the size of the competitive pool. The work also highlights the importance of vendor participation, showing that additional bidders can substantially reduce prices, although excessive competition may also reduce supplier viability over time.</p>
 <p>This bidding research is serving as a key input into the broader City Food Policy agent-based model. While the bidding paper is a stand-alone methodological contribution, its results are also being used to inform and validate how the model represents vendor pricing behavior and procurement responses under alternative policy scenarios. This is especially important because the success of values-based procurement depends not only on supply chain capacity, but also on how vendors strategically respond to changing bid structures and incentives. By grounding these behavioral assumptions in both theory and empirical NYC procurement data, the team is strengthening the model’s ability to simulate more realistic market responses to policy changes. In turn, this improves the project’s broader capacity to estimate whether different procurement strategies are likely to be feasible and achieve New York City’s values-based goals.</p>
+</section>
+</section>
+</section>
+<section id="basic-behavioral-scheduling-of-agents" class="level2">
+<h2 class="anchored" data-anchor-id="basic-behavioral-scheduling-of-agents">Basic behavioral scheduling of agents</h2>
+<p>Agents follow two paths that guide how they interact with one another. These two paths illustrate how agents create and respond to contracts with one another in the bean model. These interactions are available to all agents in the model and represent the basic interactions between agents. This does not represent all of the interactions that occur within the model.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    subgraph Row1["Creating a Contract"]
+    direction LR
+    A1[Invitation to Sell Items - Incoming requests]--&gt;A2[Score Requests Based on Seller attributes and capacity]--&gt;A3[Send offers]--&gt;A4[If chosen, will establish a contract as a seller]
+end 
+    subgraph Row2["Covering an Existing Obligation to Sell"]
+    direction LR
+    B1[Having a previously established -or outstanding- contract]--&gt;B2[Send outgoing requests for product to fulfill established contract]--&gt;B3[Receive Responses]--&gt;B4[Choose Vendor based on best price - Establishes a buyer contract]
+end
+
+Row1~~~Row2
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>The “Creating a Contract” pathway is from the perspective of an agent that has product to sell. An buyer invites the agent to sell their items through the “Incoming Requests” function. The seller than scores these requests based on what their own attributes and capacity. After scoring, the seller sends offers back to buyer agents based on the highest scoring results. If that seller is chosen by the buyer they responded to, they will establish a contract as a seller to that buyer.</p>
+<p>From the same perspective, the agent moves to the second line “Covering an Existing Obligation to Sell”. The agent knows that they have an obligation to sell to the buyer, and sends outgoing requests for product to fulfill this obligation. The agent than receives responses, and chooses the responses based on the best prices. This establishes a buyer contract.</p>
+<p>This basic function establishes contracts down the supply chain and stimulates the supply chain model.</p>
+<p>Please note that this basic pathway does not apply to bean producers or to agencies, which have their own functionality.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -1031,8 +1067,6 @@ Mastenbroek, Astrid. 2025. <span>“Scaling Seed Demand Through Behavioral Insig
 Wentworth, Chelsea, Mariana Torres Arroyo, Rafael Cavalcanti Lembi, et al. 2024. <span>“Navigating Community Engagement in Participatory Modeling of Food Systems.”</span> <em>Environmental Science &amp; Policy</em> 152 (February): 103645. <a href="https://doi.org/10.1016/j.envsci.2023.103645">https://doi.org/10.1016/j.envsci.2023.103645</a>.
 </div>
 </div>
-</section>
-</section>
 </section>
 
 </main> <!-- /main -->

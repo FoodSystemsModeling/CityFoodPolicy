@@ -1,0 +1,165 @@
+sales_class_agg,mwbe_fct,variable_name,mean,weighted_n,se,total,total_n
+GCFI $1 million or more,MWBE,organic_farm,0.03106,161,0.01388,5,5
+GCFI $1 million or more,MWBE,local_farm,0.1056,161,0.04109,17,17
+GCFI $1 million or more,MWBE,differentiated_farm,0.1366,161,0.0424,22,22
+GCFI $1 million or more,MWBE,operated_acres,1736,161,166.7,279600,161
+GCFI $1 million or more,MWBE,owns_morethan50pct,0.6957,161,0.05031,112,112
+GCFI $1 million or more,MWBE,totvarexp,2795000,161,375000,449900000,161
+GCFI $1 million or more,MWBE,exp,3347000,161,437600,538800000,161
+GCFI $1 million or more,MWBE,infi,1900000,161,263900,305900000,159
+GCFI $1 million or more,MWBE,exp_cow,5049,161,169.4,812900,161
+GCFI $1 million or more,MWBE,young,0.1925,161,0.04411,31,31
+GCFI $1 million or more,MWBE,beginning,0.2298,161,0.04608,37,37
+GCFI $1 million or more,MWBE,cropland_harvested_acres,1342,161,144,216000,158
+GCFI $1 million or more,MWBE,cropland_failed_acres,32.69,161,20.61,5263,13
+GCFI $1 million or more,MWBE,cropland_summer_fallow_acres,3.528,161,2.197,568,6
+GCFI $1 million or more,MWBE,cropland_idle_acres,21.78,161,8.313,3506,19
+GCFI $1 million or more,MWBE,permanent_pasture_acres,46.71,161,10.89,7520,57
+GCFI $1 million or more,MWBE,woodland_pasture_acres,11.34,161,7.011,1826,20
+GCFI $1 million or more,MWBE,other_pasture_acres,18.84,161,6.276,3033,20
+GCFI $1 million or more,MWBE,drained_tile_acres_pct,0.2063,161,0.03625,33.21,85
+GCFI $1 million or more,MWBE,drained_ditches_acres_pct,0.05827,161,0.01442,9.381,35
+GCFI $1 million or more,MWBE,conservation_easement_acres_pct,0.01294,161,0.007296,2.084,12
+GCFI $1 million or more,MWBE,no_till_acres_pct,0.08868,161,0.01328,14.28,77
+GCFI $1 million or more,MWBE,reduced_till_acres_pct,0.138,161,0.01915,22.22,72
+GCFI $1 million or more,MWBE,intensive_till_acres_pct,0.1908,161,0.02698,30.73,102
+GCFI $1 million or more,MWBE,cattle_herd,3.391,161,1.45,546,22
+GCFI $1 million or more,MWBE,dairy_herd,699.1,161,88.89,112500,161
+GCFI $1 million or more,MWBE,other_cattle_herd,464.5,161,61.97,74780,149
+GCFI $1 million or more,MWBE,cattle_herd_less500,279.8,161,37.6,45040,152
+GCFI $1 million or more,MWBE,cattle_herd_500plus,196.3,161,24.49,31600,161
+GCFI $1 million or more,MWBE,rotational_grazing,0.04969,161,0.01755,8,8
+GCFI $1 million or more,MWBE,veal,0.03106,161,0.01837,-99,-99
+GCFI $1 million or more,MWBE,fertilizer_cropland_acres_pct,0.494,161,0.02611,79.53,149
+GCFI $1 million or more,MWBE,fertilizer_pastureland_acres_pct,0.00616,161,0.005809,-99,-99
+GCFI $1 million or more,MWBE,manure_acres_pct,0.2791,161,0.0297,44.94,86
+GCFI $1 million or more,MWBE,organic_acres_pct,0.004605,161,0.003782,-99,-99
+GCFI $1 million or more,MWBE,insects_acres_pct,0.07336,161,0.02011,11.81,30
+GCFI $1 million or more,MWBE,weeds_acres_pct,0.3956,161,0.0187,63.69,151
+GCFI $1 million or more,MWBE,nematodes_acres_pct,0.02664,161,0.01695,4.288,13
+GCFI $1 million or more,MWBE,diseases_acres_pct,0.03613,161,0.01993,5.818,13
+GCFI $1 million or more,MWBE,defoliation_acres_pct,0.002342,161,0.001726,0.377,5
+GCFI $1 million or more,MWBE,methane_digester,0.01242,161,0.008784,-99,-99
+GCFI $1 million or more,Not MWBE,organic_farm,0.04362,596,0.009669,26,26
+GCFI $1 million or more,Not MWBE,local_farm,0.05872,596,0.01572,35,35
+GCFI $1 million or more,Not MWBE,differentiated_farm,0.1023,596,0.01796,61,61
+GCFI $1 million or more,Not MWBE,operated_acres,1917,596,73.62,1142000,596
+GCFI $1 million or more,Not MWBE,owns_morethan50pct,0.7567,596,0.02235,451,451
+GCFI $1 million or more,Not MWBE,totvarexp,2822000,596,143100,1682000000,596
+GCFI $1 million or more,Not MWBE,exp,3445000,596,174000,2053000000,596
+GCFI $1 million or more,Not MWBE,infi,1996000,596,102500,1190000000,587
+GCFI $1 million or more,Not MWBE,exp_cow,5448,596,297.6,3247000,596
+GCFI $1 million or more,Not MWBE,young,0.2416,596,0.02536,144,144
+GCFI $1 million or more,Not MWBE,beginning,0.2315,596,0.02541,138,138
+GCFI $1 million or more,Not MWBE,cropland_harvested_acres,1495,596,64.2,890900,583
+GCFI $1 million or more,Not MWBE,cropland_failed_acres,7.878,596,3.359,4695,28
+GCFI $1 million or more,Not MWBE,cropland_summer_fallow_acres,16.84,596,4.438,10040,70
+GCFI $1 million or more,Not MWBE,cropland_idle_acres,33.84,596,6.13,20170,112
+GCFI $1 million or more,Not MWBE,permanent_pasture_acres,46.77,596,7.713,27880,243
+GCFI $1 million or more,Not MWBE,woodland_pasture_acres,13.16,596,3.086,7844,73
+GCFI $1 million or more,Not MWBE,other_pasture_acres,27.38,596,5.232,16320,76
+GCFI $1 million or more,Not MWBE,drained_tile_acres_pct,0.2082,596,0.01676,124.1,331
+GCFI $1 million or more,Not MWBE,drained_ditches_acres_pct,0.06446,596,0.01192,38.42,166
+GCFI $1 million or more,Not MWBE,conservation_easement_acres_pct,0.009886,596,0.002975,5.892,44
+GCFI $1 million or more,Not MWBE,no_till_acres_pct,0.08632,596,0.007667,51.45,291
+GCFI $1 million or more,Not MWBE,reduced_till_acres_pct,0.1906,596,0.0108,113.6,372
+GCFI $1 million or more,Not MWBE,intensive_till_acres_pct,0.1633,596,0.01061,97.3,375
+GCFI $1 million or more,Not MWBE,cattle_herd,7.955,596,2.436,4741,90
+GCFI $1 million or more,Not MWBE,dairy_herd,732.1,596,34.45,436300,596
+GCFI $1 million or more,Not MWBE,other_cattle_herd,522.2,596,25.9,311200,558
+GCFI $1 million or more,Not MWBE,cattle_herd_less500,299.8,596,16.67,178700,559
+GCFI $1 million or more,Not MWBE,cattle_herd_500plus,200,596,10.39,119200,592
+GCFI $1 million or more,Not MWBE,rotational_grazing,0.05872,596,0.01664,35,35
+GCFI $1 million or more,Not MWBE,veal,0.02685,596,0.01187,16,16
+GCFI $1 million or more,Not MWBE,fertilizer_cropland_acres_pct,0.4824,596,0.01506,287.5,561
+GCFI $1 million or more,Not MWBE,fertilizer_pastureland_acres_pct,0.004297,596,0.002594,2.561,20
+GCFI $1 million or more,Not MWBE,manure_acres_pct,0.2797,596,0.01833,166.7,307
+GCFI $1 million or more,Not MWBE,organic_acres_pct,0.005567,596,0.002496,3.318,7
+GCFI $1 million or more,Not MWBE,insects_acres_pct,0.09025,596,0.01003,53.79,179
+GCFI $1 million or more,Not MWBE,weeds_acres_pct,0.4159,596,0.01078,247.9,565
+GCFI $1 million or more,Not MWBE,nematodes_acres_pct,0.01944,596,0.005845,11.59,53
+GCFI $1 million or more,Not MWBE,diseases_acres_pct,0.01924,596,0.003662,11.46,60
+GCFI $1 million or more,Not MWBE,defoliation_acres_pct,0.001919,596,6.23E-04,1.144,17
+GCFI $1 million or more,Not MWBE,methane_digester,0.02685,596,0.007806,16,16
+GCFI less than $1 million,MWBE,organic_farm,0.237,595,0.02169,141,141
+GCFI less than $1 million,MWBE,local_farm,0.1849,595,0.01817,110,110
+GCFI less than $1 million,MWBE,differentiated_farm,0.3782,595,0.02385,225,225
+GCFI less than $1 million,MWBE,operated_acres,263.6,595,9.83,156800,595
+GCFI less than $1 million,MWBE,owns_morethan50pct,0.8235,595,0.01909,490,490
+GCFI less than $1 million,MWBE,totvarexp,155800,595,5190,92700000,595
+GCFI less than $1 million,MWBE,exp,199500,595,6317,118700000,595
+GCFI less than $1 million,MWBE,infi,122300,595,6240,72750000,527
+GCFI less than $1 million,MWBE,exp_cow,4069,595,118.1,2421000,595
+GCFI less than $1 million,MWBE,young,0.358,595,0.02432,213,213
+GCFI less than $1 million,MWBE,beginning,0.3395,595,0.02418,202,202
+GCFI less than $1 million,MWBE,cropland_harvested_acres,143.7,595,5.416,85500,564
+GCFI less than $1 million,MWBE,cropland_failed_acres,1.714,595,0.5126,1020,42
+GCFI less than $1 million,MWBE,cropland_summer_fallow_acres,4.35,595,0.8237,2588,75
+GCFI less than $1 million,MWBE,cropland_idle_acres,5.654,595,1.097,3364,93
+GCFI less than $1 million,MWBE,permanent_pasture_acres,33.41,595,2.32,19880,437
+GCFI less than $1 million,MWBE,woodland_pasture_acres,5.588,595,1.096,3325,116
+GCFI less than $1 million,MWBE,other_pasture_acres,11.01,595,1.309,6551,161
+GCFI less than $1 million,MWBE,drained_tile_acres_pct,0.1981,595,0.01397,117.9,290
+GCFI less than $1 million,MWBE,drained_ditches_acres_pct,0.03361,595,0.005479,20,89
+GCFI less than $1 million,MWBE,conservation_easement_acres_pct,0.008547,595,0.003084,5.085,18
+GCFI less than $1 million,MWBE,no_till_acres_pct,0.03998,595,0.004891,23.79,122
+GCFI less than $1 million,MWBE,reduced_till_acres_pct,0.06014,595,0.007019,35.78,145
+GCFI less than $1 million,MWBE,intensive_till_acres_pct,0.1852,595,0.01084,110.2,355
+GCFI less than $1 million,MWBE,cattle_herd,2.141,595,0.3915,1274,91
+GCFI less than $1 million,MWBE,dairy_herd,51.48,595,1.289,30630,595
+GCFI less than $1 million,MWBE,other_cattle_herd,42.04,595,3.632,25020,563
+GCFI less than $1 million,MWBE,cattle_herd_less500,19.85,595,0.7347,11810,523
+GCFI less than $1 million,MWBE,cattle_herd_500plus,15.34,595,0.7408,9126,570
+GCFI less than $1 million,MWBE,rotational_grazing,0.3445,595,0.02361,205,205
+GCFI less than $1 million,MWBE,veal,0.03193,595,0.007954,19,19
+GCFI less than $1 million,MWBE,fertilizer_cropland_acres_pct,0.2494,595,0.01342,148.4,368
+GCFI less than $1 million,MWBE,fertilizer_pastureland_acres_pct,0.01848,595,0.003524,11,69
+GCFI less than $1 million,MWBE,manure_acres_pct,0.3453,595,0.01373,205.5,451
+GCFI less than $1 million,MWBE,organic_acres_pct,0.03527,595,0.007237,20.99,59
+GCFI less than $1 million,MWBE,insects_acres_pct,0.02946,595,0.005039,17.53,64
+GCFI less than $1 million,MWBE,weeds_acres_pct,0.2005,595,0.01119,119.3,343
+GCFI less than $1 million,MWBE,nematodes_acres_pct,0.009615,595,0.003342,5.721,17
+GCFI less than $1 million,MWBE,diseases_acres_pct,0.007785,595,0.002412,4.632,32
+GCFI less than $1 million,MWBE,defoliation_acres_pct,0.001089,595,5.97E-04,0.6481,11
+GCFI less than $1 million,MWBE,methane_digester,0,595,0,-99,-99
+GCFI less than $1 million,Not MWBE,organic_farm,0.148,811,0.01432,120,120
+GCFI less than $1 million,Not MWBE,local_farm,0.1332,811,0.01384,108,108
+GCFI less than $1 million,Not MWBE,differentiated_farm,0.2651,811,0.01793,215,215
+GCFI less than $1 million,Not MWBE,operated_acres,374.1,811,10.67,303400,811
+GCFI less than $1 million,Not MWBE,owns_morethan50pct,0.8089,811,0.01583,656,656
+GCFI less than $1 million,Not MWBE,totvarexp,184000,811,5442,149200000,811
+GCFI less than $1 million,Not MWBE,exp,233400,811,6743,189300000,811
+GCFI less than $1 million,Not MWBE,infi,146100,811,5805,118500000,726
+GCFI less than $1 million,Not MWBE,exp_cow,4128,811,150.9,3347000,811
+GCFI less than $1 million,Not MWBE,young,0.2589,811,0.01882,210,210
+GCFI less than $1 million,Not MWBE,beginning,0.2651,811,0.01875,215,215
+GCFI less than $1 million,Not MWBE,cropland_harvested_acres,205.7,811,6.414,166800,778
+GCFI less than $1 million,Not MWBE,cropland_failed_acres,4.293,811,1.12,3482,63
+GCFI less than $1 million,Not MWBE,cropland_summer_fallow_acres,4.34,811,0.8032,3520,99
+GCFI less than $1 million,Not MWBE,cropland_idle_acres,6.327,811,1.148,5131,112
+GCFI less than $1 million,Not MWBE,permanent_pasture_acres,45.32,811,2.896,36750,617
+GCFI less than $1 million,Not MWBE,woodland_pasture_acres,8.806,811,1.181,7142,183
+GCFI less than $1 million,Not MWBE,other_pasture_acres,13.09,811,1.576,10620,208
+GCFI less than $1 million,Not MWBE,drained_tile_acres_pct,0.1349,811,0.008969,109.4,361
+GCFI less than $1 million,Not MWBE,drained_ditches_acres_pct,0.03938,811,0.005207,31.93,171
+GCFI less than $1 million,Not MWBE,conservation_easement_acres_pct,0.01763,811,0.005296,14.3,35
+GCFI less than $1 million,Not MWBE,no_till_acres_pct,0.03703,811,0.00375,30.03,189
+GCFI less than $1 million,Not MWBE,reduced_till_acres_pct,0.05599,811,0.005241,45.4,203
+GCFI less than $1 million,Not MWBE,intensive_till_acres_pct,0.1589,811,0.008324,128.9,483
+GCFI less than $1 million,Not MWBE,cattle_herd,2.543,811,0.3749,2062,132
+GCFI less than $1 million,Not MWBE,dairy_herd,61.75,811,1.369,50080,811
+GCFI less than $1 million,Not MWBE,other_cattle_herd,46.67,811,1.379,37850,744
+GCFI less than $1 million,Not MWBE,cattle_herd_less500,23.14,811,0.7919,18770,700
+GCFI less than $1 million,Not MWBE,cattle_herd_500plus,17.41,811,0.5732,14120,784
+GCFI less than $1 million,Not MWBE,rotational_grazing,0.2528,811,0.01766,205,205
+GCFI less than $1 million,Not MWBE,veal,0.03822,811,0.009688,31,31
+GCFI less than $1 million,Not MWBE,fertilizer_cropland_acres_pct,0.2532,811,0.01062,205.3,559
+GCFI less than $1 million,Not MWBE,fertilizer_pastureland_acres_pct,0.009697,811,0.001968,7.864,75
+GCFI less than $1 million,Not MWBE,manure_acres_pct,0.3075,811,0.01079,249.4,625
+GCFI less than $1 million,Not MWBE,organic_acres_pct,0.01886,811,0.003512,15.29,53
+GCFI less than $1 million,Not MWBE,insects_acres_pct,0.02502,811,0.003321,20.29,98
+GCFI less than $1 million,Not MWBE,weeds_acres_pct,0.1876,811,0.007693,152.1,552
+GCFI less than $1 million,Not MWBE,nematodes_acres_pct,0.006242,811,0.001849,5.062,27
+GCFI less than $1 million,Not MWBE,diseases_acres_pct,0.006352,811,0.001606,5.151,35
+GCFI less than $1 million,Not MWBE,defoliation_acres_pct,0.003007,811,0.001269,2.439,24
+GCFI less than $1 million,Not MWBE,methane_digester,0.002466,811,0.002463,-99,-99
